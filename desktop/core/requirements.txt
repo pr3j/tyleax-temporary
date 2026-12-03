@@ -1,0 +1,53 @@
+# Tyleax Core - Python dependencies
+# Stage 1 (Foundation) kept this deliberately minimal; Stage 4 (Font
+# Engine) is the stage that actually needs font-parsing and imaging
+# libraries, so they arrive now rather than sitting unused since Stage 1.
+
+# ═══════════════════════════════════════════════════════════════
+# Process introspection (system.getInfo memory reporting)
+# ═══════════════════════════════════════════════════════════════
+psutil==6.1.0
+
+# ═══════════════════════════════════════════════════════════════
+# Font Engine (Stage 4): parsing, metadata, conversion, previews
+# ═══════════════════════════════════════════════════════════════
+fonttools==4.62.1
+brotli==1.2.0
+Pillow==12.1.1
+
+# ═══════════════════════════════════════════════════════════════
+# Credential storage (Stage 9): OS keychain access, with a tested
+# encrypted-file fallback when no OS backend is available - see
+# core/security/credentials.py.
+# ═══════════════════════════════════════════════════════════════
+keyring==25.7.0
+cryptography==49.0.0
+
+# ═══════════════════════════════════════════════════════════════
+# Cross-platform data directory resolution (Stage 10): resolve_data_dir()
+# switches from a repo-relative `data/` folder to the OS-standard
+# per-user app data directory here, so an installed build doesn't write
+# next to its own binary - see main.py.
+# ═══════════════════════════════════════════════════════════════
+platformdirs==4.5.0
+
+# ═══════════════════════════════════════════════════════════════
+# Time zones: recurring schedules can run in a named IANA zone
+# (core/automation/scheduler.py via zoneinfo). Windows ships no system
+# tz database, so zoneinfo needs this package there; it is a harmless
+# no-op dependency on macOS/Linux.
+# ═══════════════════════════════════════════════════════════════
+tzdata==2026.5
+
+# ═══════════════════════════════════════════════════════════════
+# Testing
+# ═══════════════════════════════════════════════════════════════
+pytest==8.3.4
+
+# ═══════════════════════════════════════════════════════════════
+# Stdlib covers everything else used so far:
+#   sqlite3, json, logging, gzip, shutil, threading, uuid, pathlib,
+#   hashlib, concurrent.futures, urllib.request (Stage 9's provider
+#   HTTP calls - no HTTP client dependency needed for a single JSON
+#   POST with headers and a timeout)
+# ═══════════════════════════════════════════════════════════════

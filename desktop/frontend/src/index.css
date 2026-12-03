@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* Self-hosted, offline-first type - no CDN calls at runtime. IBM Plex Sans
+   for interface text, IBM Plex Mono (same family, same DNA) for the
+   file paths, hashes, and counts that fill a typography tool's data views. */
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* ---------------------------------------------------------------------
+   Design tokens. Dark is the primary workspace (Part 3: "designed for
+   long design sessions"); light is available and fully wired through the
+   same variables via [data-theme="light"] below. The brass accent is
+   used sparingly - active/selected states, focus rings, the core
+   connection indicator - never as a decorative wash.
+   --------------------------------------------------------------------- */
+@theme {
+  --color-base: #15151a;
+  --color-surface: #1c1c22;
+  --color-elevated: #26262e;
+  --color-hairline: #2f2f38;
+  --color-ink: #e8e6e3;
+  --color-ink-muted: #8b8a94;
+
+  /* Overridden at runtime by core/accent.ts (Stage 2's theme engine) -
+     these are just the initial paint before JS applies the persisted
+     choice, so they match the "Brass" option's values exactly. */
+  --color-accent: #c9a227;
+  --color-accent-soft: #e0bd52;
+
+  --color-success: #4caf7d;
+  --color-warning: #d9a441;
+  --color-danger: #e0645a;
+  --color-info: #5b9bd5;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+:root[data-theme="light"] {
+  --color-base: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-elevated: #efece4;
+  --color-hairline: #ddd8cc;
+  --color-ink: #1c1b1a;
+  --color-ink-muted: #6b6862;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  /* Dense, professional-tool scrollbars rather than the browser default. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-elevated);
+    border-radius: 6px;
+    border: 2px solid var(--color-base);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* The sidebar's bottom tool stack: TODO, NOTES and BASKET are identical,
+   fixed-size boxes (6 + 18 title + 4 + 24 search + 4 + 48 list + 8 = 112px).
+   The list shows exactly two 24px rows; more than two and it scrolls
+   inside itself. Nothing here ever grows, so the stack can never push the
+   workspace list or itself out of the window. */
+@layer components {
+  .side-tool {
+    display: flex;
+    height: 112px;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+    border-radius: 6px;
+    padding: 6px 6px 8px;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .side-tool-drop {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  .side-tool-title {
+    display: flex;
+    height: 18px;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .side-tool-search {
+    position: relative;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .side-tool-input {
+    height: 100%;
+    width: 100%;
+    border: 1px solid var(--color-hairline);
+    border-radius: 4px;
+    background-color: var(--color-base);
+    padding: 0 8px 0 22px;
+    font-size: 9.5px;
+    color: var(--color-ink);
+    outline: none;
+  }
+
+  .side-tool-input:focus {
+    border-color: var(--color-accent);
+  }
+
+  .side-tool-input::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 0.7;
+  }
+
+  .side-tool-list {
+    height: 48px;
+    flex-shrink: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .side-tool-row {
+    display: flex;
+    height: 24px;
+    align-items: center;
+    gap: 6px;
+    border-radius: 4px;
+    padding: 0 6px;
+  }
+}

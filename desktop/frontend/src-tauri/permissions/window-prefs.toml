@@ -1,0 +1,25 @@
+# Same pattern confirmed correct by a real build earlier this stage
+# (see permissions/core-call.toml and architecture.md's Stage 10 notes):
+# a command defined in this app's own crate - not a plugin - resolves
+# with no namespace prefix at all, so these identifiers stay bare here
+# and in capabilities/default.json.
+
+[[permission]]
+identifier = "allow-set-window-prefs"
+description = "Allows the frontend to tell Rust the current close-to-tray and start-minimized preferences."
+commands.allow = ["set_window_prefs"]
+
+[[permission]]
+identifier = "allow-apply-start-minimized"
+description = "Allows the frontend to request the main window hide itself immediately, once it knows start-minimized is enabled."
+commands.allow = ["apply_start_minimized"]
+
+[[permission]]
+identifier = "allow-apply-window-size"
+description = "Allows the frontend to resize the main window to the default size chosen in Settings."
+commands.allow = ["apply_window_size"]
+
+[[permission]]
+identifier = "allow-set-theme-icon"
+description = "Allows the frontend to repaint the window, taskbar, and tray icon in the active theme's accent color."
+commands.allow = ["set_theme_icon"]

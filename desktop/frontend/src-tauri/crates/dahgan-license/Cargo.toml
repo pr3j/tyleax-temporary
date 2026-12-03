@@ -1,0 +1,44 @@
+[package]
+name = "dahgan_license"
+version = "0.1.0"
+edition = "2021"
+description = "Offline Ed25519 license verification client for DAHGAN products."
+
+[dependencies]
+ed25519-dalek = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+thiserror = "1"
+uuid = { version = "1", features = ["v4"] }
+hkdf = "0.12"
+sha2 = "0.10"
+aes-gcm = "0.10"
+
+# Only needed for the one-time online activation call. If a product wants to
+# skip online activation entirely (fully offline from install), this and
+# activation.rs can be dropped.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros", "rt-multi-thread"] }
+
+# Hardened release build: strips symbols and debug info (raises the bar
+# against `strings`/disassembly-based analysis), enables full LTO and a
+# single codegen unit (better inlining, harder to follow control flow),
+# and panic=abort (removes unwinding tables and backtrace machinery that
+# otherwise leak information about internal structure). None of this makes
+# the binary unreadable to a determined reverse engineer with IDA/Ghidra -
+# it just means there's real work to do instead of `strings binary | grep`.
+#
+# Note: if this crate is compiled as a dependency inside a Tauri app's
+# src-tauri workspace, the *app's* top-level Cargo.toml [profile.release]
+# is what actually controls the final binary - mirror these settings there
+# too, this section alone won't apply when built as a workspace member.
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3

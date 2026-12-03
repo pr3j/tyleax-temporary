@@ -1,0 +1,18 @@
+# capabilities/default.json grants the bare "allow-core-call". An app's own
+# custom-command permissions resolve with NO namespace prefix - a real
+# `tauri dev` run confirmed this (it rejected the crate-name-prefixed
+# form), so the Cargo package name is irrelevant to this identifier.
+#
+# That permission was referenced but never defined anywhere in the repo
+# - this file is that definition, tied to the one command the whole
+# frontend calls through (src/commands.rs's core_call). tauri_build::build()
+# in build.rs discovers files under this directory automatically.
+#
+# NOTE: written from a sandbox with no Rust toolchain available, so this
+# has not been compiled - please verify with a real `tauri dev` / `cargo
+# check` run rather than trusting it blind.
+
+[[permission]]
+identifier = "allow-core-call"
+description = "Allows invoking core_call, the single bridge command the frontend uses for every RPC method served by the Python core engine."
+commands.allow = ["core_call"]

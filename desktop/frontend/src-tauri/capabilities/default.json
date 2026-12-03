@@ -1,0 +1,25 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for Tyleax's main window.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-start-dragging",
+    "allow-core-call",
+    "allow-set-window-prefs",
+    "allow-apply-start-minimized",
+    "allow-apply-window-size",
+    "allow-set-theme-icon",
+    "allow-get-app-version",
+    "allow-license-status",
+    "allow-activate-license",
+    "allow-check-license-on-startup",
+    "autostart:default"
+  ]
+}

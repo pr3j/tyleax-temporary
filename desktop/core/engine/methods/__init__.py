@@ -1,0 +1,76 @@
+"""
+Aggregates every RPC method namespace into one dict for registration.
+
+Adding a new namespace later (search.*, organizer.*, ...) means adding one
+module here and one line below - the dispatcher itself never changes.
+"""
+
+from __future__ import annotations
+
+from core.engine.methods import (
+    activity,
+    ai,
+    automation,
+    brandsystems,
+    classification,
+    collections,
+    comparisons,
+    curation,
+    duplicates,
+    fontdna,
+    fonts,
+    jobs,
+    journal,
+    knowledge,
+    library,
+    measurements,
+    moodboards,
+    organizer,
+    performance,
+    plugins,
+    projects,
+    recovery,
+    relationships,
+    repair,
+    search,
+    settings,
+    similarity,
+    system,
+    templates,
+    themes,
+    timemachine,
+)
+
+ALL_METHODS = {
+    **system.METHODS,
+    **settings.METHODS,
+    **library.METHODS,
+    **jobs.METHODS,
+    **activity.METHODS,
+    **projects.METHODS,
+    **journal.METHODS,
+    **collections.METHODS,
+    **relationships.METHODS,
+    **fontdna.METHODS,
+    **fonts.METHODS,
+    **duplicates.METHODS,
+    **repair.METHODS,
+    **organizer.METHODS,
+    **curation.METHODS,
+    **measurements.METHODS,
+    **classification.METHODS,
+    **search.METHODS,
+    **similarity.METHODS,
+    **comparisons.METHODS,
+    **moodboards.METHODS,
+    **brandsystems.METHODS,
+    **templates.METHODS,
+    **knowledge.METHODS,
+    **timemachine.METHODS,
+    **automation.METHODS,
+    **plugins.METHODS,
+    **ai.METHODS,
+    **recovery.METHODS,
+    **performance.METHODS,
+    **themes.METHODS,
+}

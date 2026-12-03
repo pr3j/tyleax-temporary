@@ -1,0 +1,37 @@
+[package]
+name = "tyleax"
+version = "0.1.0"
+description = "Tyleax - a local-first typography workspace"
+authors = ["Mohsen Jafari <mh3n@dahgan.com>"]
+edition = "2021"
+rust-version = "1.77"
+
+[workspace]
+members = ["crates/dahgan-license"]
+
+[lib]
+name = "tyleax_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-window-state = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "sync", "rt", "macros", "time"] }
+uuid = { version = "1", features = ["v4"] }
+dahgan_license = { path = "crates/dahgan-license" }
+shellexpand = "3"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

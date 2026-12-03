@@ -1,0 +1,9 @@
+{
+    "slug": "pangram-notes",
+    "name": "Pangram Notes",
+    "version": "1.0.0",
+    "author": "Tyleax Team",
+    "description": "Adds one automation action that writes a random pangram into a font's notes. A small, complete reference example of the Plugin SDK - a manifest, two requested permissions, and one registered action - not a real feature.",
+    "entry": "plugin.py",
+    "permissions": ["automation.actions", "database.write"]
+}

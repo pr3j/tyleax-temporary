@@ -1,0 +1,19 @@
+[[permission]]
+identifier = "allow-get-app-version"
+description = "Allows invoking get_app_version."
+commands.allow = ["get_app_version"]
+
+[[permission]]
+identifier = "allow-license-status"
+description = "Allows invoking license_status."
+commands.allow = ["license_status"]
+
+[[permission]]
+identifier = "allow-activate-license"
+description = "Allows invoking activate_license."
+commands.allow = ["activate_license"]
+
+[[permission]]
+identifier = "allow-check-license-on-startup"
+description = "Allows invoking check_license_on_startup."
+commands.allow = ["check_license_on_startup"]
